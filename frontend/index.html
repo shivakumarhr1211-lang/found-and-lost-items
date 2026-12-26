@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | AI Lost and Found</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">FindIt<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#how">How it works</a>
+        <a href="#report">Report Item</a>
+    </nav>
+
+    <a href="#report" class="nav-btn">Get Started</a>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">✦ AI POWERED LOST & FOUND</div>
+
+        <h1>
+            Lost Something?<br>
+            <span>Let's Find It.</span>
+        </h1>
+
+        <p>
+            A single photo can bring back what matters.
+            Let our AI recognize your lost item and
+            discover possible matches.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#report" class="lost-btn"
+               onclick="setReportType('lost')">
+                I Lost Something →
+            </a>
+
+            <a href="#report" class="found-btn"
+               onclick="setReportType('found')">
+                I Found Something
+            </a>
+        </div>
+
+        <div class="trust">
+            ✦ Smart Recognition &nbsp; ✦ AI Matching
+        </div>
+    </div>
+
+    <div class="visual">
+        <div class="glow"></div>
+
+        <div class="scan-card">
+            <div class="scan-icon">🔍</div>
+            <h3>AI Smart Search</h3>
+            <p>Finding your item with intelligence</p>
+
+            <div class="scan-line"></div>
+
+            <div class="scan-status">
+                <span></span> Ready to recognize
+            </div>
+        </div>
+
+        <div class="floating-card top">
+            ✨ AI Recognition
+        </div>
+
+        <div class="floating-card bottom">
+            🎯 Smart Matching
+        </div>
+    </div>
+</section>
+
+<section class="how" id="how">
+    <div class="section-heading">
+        <span>THE PROCESS</span>
+        <h2>Three steps. One reunion.</h2>
+    </div>
+
+    <div class="steps">
+        <div class="step">
+            <div>📸</div>
+            <h3>Upload a Photo</h3>
+            <p>Upload a picture of your lost or found item.</p>
+        </div>
+
+        <div class="step">
+            <div>🤖</div>
+            <h3>AI Recognizes</h3>
+            <p>Groq AI understands the item's visual features.</p>
+        </div>
+
+        <div class="step">
+            <div>💙</div>
+            <h3>Find a Match</h3>
+            <p>Discover possible matches and reconnect.</p>
+        </div>
+    </div>
+</section>
+
+<section class="report" id="report">
+    <span class="small-title">START YOUR SEARCH</span>
+    <h2>Let's find what you're looking for.</h2>
+    <p>Upload a photo and let AI do the searching.</p>
+
+    <form id="reportForm">
+
+        <label>Report type</label>
+        <select name="item_type" id="itemType" required>
+            <option value="lost">I Lost an Item</option>
+            <option value="found">I Found an Item</option>
+        </select>
+
+        <label>Email address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Upload item photo</label>
+        <input type="file" name="photo" id="photo"
+               accept="image/*" capture="environment" required>
+
+        <div id="preview"></div>
+
+        <button type="submit" id="submitBtn">
+            ✨ Analyze with AI
+        </button>
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<footer>
+    <h2>FindIt<span>.</span></h2>
+    <p>Lost things deserve to be found.</p>
+    <p>© 2026 FindIt AI</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item | FindIt</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #081426;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #12233b;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #35d5e8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #bdc9d9;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #36516d;
+            border-radius: 8px;
+            background: #0b1a2d;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #20c9dc;
+            color: #071426;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .location-button {
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        #map {
+            width: 100%;
+            height: 320px;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+        #message {
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        a {
+            color: #35d5e8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Report an Item</h1>
+    <p class="subtitle">
+        Help someone find their lost belongings.
+    </p>
+
+    <form id="report-form">
+
+        <label>Report Type</label>
+        <select name="item_type" required>
+            <option value="">Select report type</option>
+            <option value="lost">I Lost an Item</option>
+            <option value="found">I Found an Item</option>
+        </select>
+
+        <label>Item Name</label>
+        <input
+            type="text"
+            name="item_name"
+            placeholder="Example: Black wallet"
+            required
+        >
+
+        <label>Item Description</label>
+        <textarea
+            name="description"
+            placeholder="Describe the item..."
+            required
+        ></textarea>
+
+        <label>Upload Item Photo</label>
+        <input
+            type="file"
+            name="file"
+            accept="image/jpeg,image/png,image/webp"
+            capture="environment"
+            required
+        >
+
+        <label>Select Item Location</label>
+
+        <div id="map"></div>
+
+        <button
+            type="button"
+            class="location-button"
+            onclick="useMyLocation()">
+            Use My Current Location
+        </button>
+
+        <p id="selected-location" style="margin-top:12px;">
+            Click on the map to select a location.
+        </p>
+
+        <input type="hidden" name="latitude" id="latitude">
+        <input type="hidden" name="longitude" id="longitude">
+
+        <button type="submit" class="submit-button">
+            Submit Report
+        </button>
+
+        <p id="message"></p>
+
+    </form>
+
+    <p style="margin-top:20px;text-align:center;">
+        <a href="/">Back to Home</a>
+    </p>
+
+</div>
+
+<script src="maps.js"></script>
+
+<script async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&loading=async&callback=initMap&libraries=marker&v=weekly">
+</script>
+
+<script>
+    const form = document.getElementById("report-form");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!document.getElementById("latitude").value ||
+            !document.getElementById("longitude").value) {
+            message.textContent = "Please select a location on the map.";
+            return;
+        }
+
+        message.textContent = "Submitting your report...";
+
+        try {
+            const formData = new FormData(form);
+
+            const response = await fetch("/report", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === false) {
+                throw new Error(result.detail || result.message || "Report failed.");
+            }
+
+            message.textContent = "Report submitted successfully!";
+
+            form.reset();
+
+            document.getElementById("latitude").value = "";
+            document.getElementById("longitude").value = "";
+            document.getElementById("selected-location").textContent =
+                "Click on the map to select a location.";
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+        }
+    });
+</script>
+
+</body>
+</html>
